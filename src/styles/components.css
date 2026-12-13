@@ -1,0 +1,439 @@
+/* Mesa */
+.table {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-16);
+  padding-top: calc(var(--spacing-16) + env(safe-area-inset-top, 0px));
+  padding-right: max(var(--spacing-16), env(safe-area-inset-right, 0px));
+  padding-bottom: calc(var(--spacing-24) + env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--spacing-16), env(safe-area-inset-left, 0px));
+}
+
+.stage {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  min-height: max(300px, 55vh);
+  position: relative;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Aviso sin 3D */
+.stage.no-3d {
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-24);
+  text-align: center;
+  color: var(--color-fog);
+}
+
+/* Logo que abre la personalización */
+.logo {
+  position: fixed;
+  top: calc(var(--spacing-16) + env(safe-area-inset-top, 0px));
+  left: max(var(--spacing-16), env(safe-area-inset-left, 0px));
+  z-index: 10;
+  width: 52px;
+  height: 52px;
+  padding: var(--spacing-8);
+  border: 0;
+  border-radius: var(--radius-buttons);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.logo:hover:not(:disabled) {
+  background-color: var(--overlay-hover);
+}
+
+.logo:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.logo .pencil {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 22px;
+  height: 22px;
+  padding: var(--spacing-4);
+  border-radius: 50%;
+  background: var(--color-blurple);
+  color: var(--color-snow);
+  outline: 2px solid var(--surface-page);
+}
+
+/* Resultado */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  text-align: center;
+}
+
+.result p {
+  margin: 0;
+}
+
+.total {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  min-height: 0.86em;
+}
+
+.detail {
+  min-height: 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-8);
+  max-width: 640px;
+}
+
+.detail li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-4) var(--spacing-12) var(--spacing-4) var(--spacing-4);
+  border-radius: var(--radius-pills);
+  background: var(--surface-raised);
+  color: var(--color-fog);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail li.hint {
+  padding: var(--spacing-4) var(--spacing-12);
+  background: transparent;
+}
+
+/* Ficha con el color del dado */
+.chip {
+  min-width: 2.75rem;
+  padding: 2px var(--spacing-8);
+  border-radius: var(--radius-pills);
+  background: var(--die);
+  color: var(--die-ink);
+  font-weight: 900;
+  text-align: center;
+}
+
+/* Botones */
+.btn {
+  border: 0;
+  border-radius: var(--radius-buttons);
+  padding: 15px var(--spacing-24);
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  padding: 19.5px var(--spacing-24);
+  background: var(--color-blurple);
+  color: var(--color-snow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-dark-blurple);
+}
+
+/* Respuesta al presionar */
+.btn:active:not(:disabled),
+.step:active:not(:disabled),
+.close:active,
+.logo:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-ghost {
+  border: 1px solid var(--color-dim-grey);
+  background: transparent;
+  color: var(--color-snow);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-raised);
+}
+
+.roll {
+  min-width: 220px;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+/* Historial */
+.history {
+  width: 100%;
+  max-width: 640px;
+  border-radius: var(--radius-cards);
+  background: var(--surface-panel);
+}
+
+.history summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-8) var(--spacing-16);
+  color: var(--color-fog);
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: var(--radius-cards);
+}
+
+.history summary:hover {
+  background: var(--surface-raised);
+}
+
+.history-count {
+  min-width: 1.75rem;
+  padding: 0 var(--spacing-8);
+  border-radius: var(--radius-pills);
+  background: var(--surface-raised);
+  color: var(--color-snow);
+  font-variant-numeric: tabular-nums;
+}
+
+.history[open] {
+  padding-bottom: var(--spacing-16);
+}
+
+.history-empty {
+  margin: var(--spacing-8) var(--spacing-16) 0;
+  color: var(--color-fog);
+  text-align: center;
+}
+
+.history-list {
+  margin: 0;
+  padding: 0 var(--spacing-16);
+  list-style: none;
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.history-list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-buttons);
+  background: var(--surface-raised);
+}
+
+.history-list .detail {
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.history-list .detail li {
+  background: var(--surface-panel);
+}
+
+.history-total {
+  min-width: 2.5ch;
+  font-size: var(--text-body-lg);
+  font-weight: 900;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#clearHistoryBtn {
+  display: block;
+  margin: var(--spacing-16) auto 0;
+}
+
+.history-list[hidden],
+#clearHistoryBtn[hidden] {
+  display: none;
+}
+
+/* Panel de personalización */
+dialog {
+  border: 0;
+  padding: 0;
+  color: var(--color-snow);
+  background: var(--surface-panel);
+}
+
+dialog::backdrop {
+  background: var(--overlay-backdrop);
+}
+
+#settings {
+  margin: 0;
+  width: min(100%, 400px);
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0 var(--radius-panels) var(--radius-panels) 0;
+  padding-top: calc(var(--spacing-24) + env(safe-area-inset-top, 0px));
+  padding-right: var(--spacing-24);
+  padding-bottom: var(--spacing-24);
+  padding-left: max(var(--spacing-24), env(safe-area-inset-left, 0px));
+}
+
+#settings[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  animation: slide 0.3s ease-out;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #settings[open] {
+    animation: none;
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.sheet-head img {
+  width: 36px;
+  height: 36px;
+}
+
+.sheet-head h2 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: var(--tracking-heading);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-buttons);
+  background: var(--surface-raised);
+  color: var(--color-snow);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-dim-grey);
+}
+
+.hint {
+  margin: -12px 0 0;
+  color: var(--color-fog);
+}
+
+.die-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.die-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-8) var(--spacing-8) var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-cards);
+  background: var(--surface-raised);
+}
+
+.die-name {
+  color: var(--color-fog);
+  font-weight: 600;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.stepper output {
+  min-width: 2ch;
+  font-size: var(--text-body-lg);
+  font-weight: 900;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.step {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-buttons);
+  background: var(--surface-panel);
+  color: var(--color-snow);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.step:hover:not(:disabled) {
+  background: var(--color-dim-grey);
+}
+
+.step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.die-count {
+  margin: 0;
+  color: var(--color-greyple);
+  font-size: 0.9rem;
+}
+
+#resetBtn {
+  align-self: flex-start;
+}

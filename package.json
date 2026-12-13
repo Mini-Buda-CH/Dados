@@ -1,0 +1,12 @@
+{
+  "name": "dados",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulador de dados 3D: d4, d6, d8, d10, d12 y d20.",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}

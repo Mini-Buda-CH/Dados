@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Simulador de dados 3D: d4, d6, d8, d10, d12 y d20.">
+  <meta name="theme-color" content="#0e0f2d">
+  <title>Dados</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preload" href="assets/fonts/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/styles/fonts.css">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./src/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <h1 class="visually-hidden">Dados</h1>
+
+  <button class="logo" id="logoBtn" type="button" aria-label="Personalizar dados" aria-haspopup="dialog">
+    <img src="assets/logo.png" alt="">
+    <svg class="pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/>
+      <path d="M13.5 6.5l4 4"/>
+    </svg>
+  </button>
+
+  <main class="table">
+    <div class="stage" id="stage" role="img" aria-label="Dados en la mesa"></div>
+
+    <section class="result" aria-live="polite" aria-atomic="true">
+      <p class="total"><span class="visually-hidden">Total: </span><span id="total"></span></p>
+      <ul class="detail" id="detail"></ul>
+    </section>
+
+    <button class="btn btn-primary roll" id="rollBtn" type="button" aria-keyshortcuts="Space">Tirar</button>
+
+    <details class="history">
+      <summary>Historial <span class="history-count" id="historyCount">0</span></summary>
+      <p class="history-empty" id="historyEmpty">Aún no hay tiradas.</p>
+      <ol class="history-list" id="historyList"></ol>
+      <button class="btn btn-ghost" id="clearHistoryBtn" type="button">Borrar historial</button>
+    </details>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <img src="assets/logo.png" alt="">
+      <h2 id="settingsTitle">Personalizar dados</h2>
+      <form method="dialog">
+        <button class="close" aria-label="Cerrar">×</button>
+      </form>
+    </div>
+    <p class="hint">Elige cuántos dados lanzar. Máximo 9 de cada tipo.</p>
+    <ul class="die-list" id="dieList"></ul>
+    <p class="die-count" id="dieCount"></p>
+    <button class="btn btn-ghost" id="resetBtn" type="button">Restablecer</button>
+  </dialog>
+</body>
+</html>
